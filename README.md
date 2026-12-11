@@ -209,6 +209,15 @@ it writes the next migration for MySQL and PostgreSQL into
 `ent/migrations`; `go run ./cmd/migrations -check` fails while the files
 are behind the schema. See [Write a module](https://kosatka-cms.github.io/kosatka/modules/write-a-module/).
 
+## Releases
+
+Each `vX.Y.Z` tag on main publishes a
+[GitHub release](../../releases) with notes from the merged pull
+requests (`.github/workflows/release.yml`). A site with the module sees
+a newer release on its status report; a release fixing a security issue
+has a `## Security` section in its notes, and sites mark it as a
+security update.
+
 ## License
 
 MIT
