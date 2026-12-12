@@ -28,10 +28,10 @@ func (WorkflowState) Annotations() []schema.Annotation {
 func (WorkflowState) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int("id").SchemaType(schemakit.MySQLType("int unsigned")),
-		field.String("machine_name").MaxLen(64),
-		field.String("label").MaxLen(128),
+		field.String("machine_name").MaxRuneLen(64),
+		field.String("label").MaxRuneLen(128),
 		field.Bool("published").Default(false),
-		field.String("color").MaxLen(16).Default("gray"),
+		field.String("color").MaxRuneLen(16).Default("gray"),
 		field.Bool("initial").Default(false),
 		field.Int("weight").Default(0),
 	}
@@ -57,10 +57,10 @@ func (WorkflowTransition) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int("id").SchemaType(schemakit.MySQLType("int unsigned")),
 		field.JSON("from_states", []string{}),
-		field.String("to_state").MaxLen(64),
-		field.String("label").MaxLen(128),
+		field.String("to_state").MaxRuneLen(64),
+		field.String("label").MaxRuneLen(128),
 		field.JSON("roles", []string{}),
-		field.String("comment").MaxLen(16).Default("optional"),
+		field.String("comment").MaxRuneLen(16).Default("optional"),
 		field.Int("weight").Default(0),
 	}
 }
@@ -99,7 +99,7 @@ func (NodeState) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int("id").SchemaType(schemakit.MySQLType("int unsigned")),
 		field.Int("nid").SchemaType(schemakit.MySQLType("int unsigned")),
-		field.String("state").MaxLen(64),
+		field.String("state").MaxRuneLen(64),
 		field.Time("changed_at").SchemaType(schemakit.MySQLType("datetime")),
 		field.Int("changed_by").SchemaType(schemakit.MySQLType("int unsigned")).Default(0),
 	}
@@ -132,8 +132,8 @@ func (History) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int("id").SchemaType(schemakit.MySQLType("int unsigned")),
 		field.Int("nid").SchemaType(schemakit.MySQLType("int unsigned")),
-		field.String("from_state").MaxLen(64),
-		field.String("to_state").MaxLen(64),
+		field.String("from_state").MaxRuneLen(64),
+		field.String("to_state").MaxRuneLen(64),
 		field.Int("uid").SchemaType(schemakit.MySQLType("int unsigned")).Default(0),
 		field.Text("comment").SchemaType(schemakit.MySQLType("text")),
 		field.Time("created_at").SchemaType(schemakit.MySQLType("datetime")),
