@@ -250,7 +250,7 @@ func (r *Repo) Backfill(ctx context.Context, types []string, states joinStates, 
 		marks += "?"
 		args = append(args, t)
 	}
-	q := `SELECT id, status, on_moderation FROM nodes n WHERE type IN (` + marks + `) AND parent_id IS NULL
+	q := `SELECT id, status, on_moderation FROM nodes n WHERE type IN (` + marks + `)
 		AND NOT EXISTS (SELECT 1 FROM workflow_node_states s WHERE s.nid = n.id)`
 	items, err := r.unstated(ctx, q, args)
 	if err != nil {
